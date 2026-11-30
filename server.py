@@ -36,6 +36,8 @@ class Handler(BaseHTTPRequestHandler):
             "-"
         ]
 
+        print("Starting FFmpeg")
+        
         process = subprocess.Popen(
             cmd,
             stdout=subprocess.PIPE,
@@ -51,7 +53,8 @@ class Handler(BaseHTTPRequestHandler):
 
                 self.wfile.write(data)
 
-        except:
+        except Exception as e:
+            print(f"Client disconnected: {e}")
             process.kill()
 
 server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
