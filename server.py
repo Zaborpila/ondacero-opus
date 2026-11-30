@@ -39,7 +39,7 @@ class Handler(BaseHTTPRequestHandler):
         process = subprocess.Popen(
             cmd,
             stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL
+            stderr=None
         )
 
         try:
