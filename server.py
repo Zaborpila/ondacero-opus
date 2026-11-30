@@ -1,4 +1,4 @@
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import subprocess
 import os
 
@@ -8,6 +8,10 @@ PORT = int(os.environ.get("PORT", 10000))
 
 class Handler(BaseHTTPRequestHandler):
 
+    def do_HEAD(self):
+        self.send_response(200)
+        self.end_headers()
+
     def do_GET(self):
 
         self.send_response(200)
@@ -16,6 +20,10 @@ class Handler(BaseHTTPRequestHandler):
 
         cmd = [
             "ffmpeg",
+            "-reconnect", "1",
+            "-reconnect_streamed", "1",
+            "-reconnect_at_eof", "1",
+            "-reconnect_delay_max", "5",
             "-i", STREAM_URL,
             "-vn",
             "-ac", "1",
@@ -46,7 +54,7 @@ class Handler(BaseHTTPRequestHandler):
         except:
             process.kill()
 
-server = HTTPServer(("0.0.0.0", PORT), Handler)
+server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
 
 print(f"Listening on port {PORT}")
 
