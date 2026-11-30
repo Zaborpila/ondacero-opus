@@ -14,6 +14,18 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
 
+        # Health check para Render
+        if self.path == "/":
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"OK")
+            return
+
+        # Stream de radio
+        if self.path != "/radio":
+            self.send_error(404)
+            return
+
         self.send_response(200)
         self.send_header("Content-Type", "audio/ogg")
         self.end_headers()
@@ -37,7 +49,7 @@ class Handler(BaseHTTPRequestHandler):
         ]
 
         print("Starting FFmpeg")
-        
+
         process = subprocess.Popen(
             cmd,
             stdout=subprocess.PIPE,
