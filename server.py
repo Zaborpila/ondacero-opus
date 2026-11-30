@@ -18,8 +18,12 @@ class Handler(BaseHTTPRequestHandler):
             "ffmpeg",
             "-i", STREAM_URL,
             "-vn",
+            "-ac", "1",
             "-c:a", "libopus",
-            "-b:a", "24k",
+            "-b:a", "16k",
+            "-vbr", "on",
+            "-compression_level", "10",
+            "-application", "voip",
             "-f", "ogg",
             "-"
         ]
